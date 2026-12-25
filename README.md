@@ -8,6 +8,8 @@
 
 A lightweight, **zero-dependency** defensive security scanner for **LLMs**, **Model Context Protocol (MCP) servers**, and **AI Agents**. Built on the Python 3.10+ standard library so it drops straight into air-gapped environments, developer workstations, and CI/CD pipelines.
 
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/40251f73-d479-44dc-bf72-6ff2bfe37b37" />
+
 ## What It Catches
 
 | Module | Target | OWASP Coverage | Checks Performed |
