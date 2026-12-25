@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: ["main"]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   security-events: write
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,7 +40,7 @@ jobs:
 
       - name: Upload audit reports as artifacts
         uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && hashFiles('report.json', 'results.sarif') != ''
         with:
           name: ai-security-audit-reports
           path: |
