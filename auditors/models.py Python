@@ -1,0 +1,25 @@
+from dataclasses import asdict, dataclass
+from typing import Any, Dict, Optional
+
+SEVERITY_RANK = {
+    "INFO": 0,
+    "LOW": 1,
+    "MEDIUM": 2,
+    "HIGH": 3,
+    "CRITICAL": 4,
+}
+
+
+@dataclass
+class Finding:
+    module: str
+    source: str
+    severity: str
+    owasp_id: str
+    category: str
+    detail: str
+    line: Optional[int] = None
+    remediation: Optional[str] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
