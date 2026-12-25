@@ -1,0 +1,38 @@
+name: AI Security Audit
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run AI Security Auditor
+        run: |
+          python audit_cli.py \
+            --mcp samples/sample_mcp_config.json \
+            --logs samples/sample_agent_log.jsonl \
+            --sarif-out results.sarif \
+            --fail-on HIGH
+        continue-on-error: true
+
+      - name: Upload SARIF report to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: results.sarif
