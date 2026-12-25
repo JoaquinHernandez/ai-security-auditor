@@ -38,6 +38,8 @@ python audit_cli.py \
   --baseline pins.json \
   --fail-on HIGH
 
+
+CLI ReferenceFlagDescription--mcp <path>Path to an MCP server configuration JSON file.--baseline <path>Path to a baseline SHA-256 pin JSON file for drift detection.--pin-out <path>Write current MCP tool SHA-256 pins to a JSON file.--logs <path>Path to an agent execution log JSONL file.--text <path>Path to a prompt/text file to scan for injections & obfuscation.--json-out <path>Save a structured JSON report.--sarif-out <path>Save a SARIF v2.1.0 report for GitHub Security integration.--fail-on <level>Exit with code 1 if any finding meets or exceeds LOW, MEDIUM, HIGH, or CRITICAL.
 # 4. Export SARIF v2.1.0 for GitHub Code Scanning / Security Tab
 python audit_cli.py \
   --mcp samples/sample_mcp_config.json \
