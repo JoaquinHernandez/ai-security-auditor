@@ -27,12 +27,23 @@ jobs:
           python audit_cli.py \
             --mcp samples/sample_mcp_config.json \
             --logs samples/sample_agent_log.jsonl \
+            --json-out report.json \
             --sarif-out results.sarif \
             --fail-on HIGH
         continue-on-error: true
 
+      - name: Upload audit reports as artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-security-audit-reports
+          path: |
+            report.json
+            results.sarif
+
       - name: Upload SARIF report to GitHub Security
         uses: github/codeql-action/upload-sarif@v3
-        if: always()
+        if: always() && hashFiles('results.sarif') != ''
+        continue-on-error: true
         with:
           sarif_file: results.sarif
